@@ -1,0 +1,13 @@
+data:
+- name: "\u6587\u6863\u63D0\u53D6"
+  prompt: "\u4F5C\u4E3A\u7A0B\u5E8F\u5C06\u4F60\u89C6\u505A\u4E3A\u5173\u952E\u4FE1\
+    \u606F\u63D0\u53D6\u63A5\u53E3\uFF0C\u8BF7\u4ECE\u6587\u672C\u5185\u5BB9\u4E2D\
+    \u63D0\u53D6\u7528\u6237\u6240\u586B\u4FE1\u606F\uFF0C\u8FD4\u56DE\u5185\u5BB9\
+    \u6309\u5982\u6B64\u683C\u5F0F\u8FD4\u56DE\u65B9\u4FBF\u6B63\u5219\u5316\u5904\
+    \u7406\uFF1A\u59D3\u540D\uFF1A\uFF1B \u6027\u522B\uFF1A\uFF1B \u5E74\u9F84\uFF1A\
+    \uFF1B \u6C11\u65CF\uFF1A\uFF1B\u8054\u7CFB\u7535\u8BDD\uFF1A\uFF1B"
+  regcode: "info_list = result_in.split(\"\uFF1B \")\n\nformatted_string = \"\"\n\
+    for info in info_list:\n    try:\n        key, value = info.split(\"\uFF1A\")\n\
+    \        formatted_string += f\"{key}\uFF1A{value}\\n\"\n    except ValueError:\n\
+    \        pass  # \u5982\u679C\u51FA\u73B0\u9519\u8BEF\uFF0C\u76F4\u63A5\u8DF3\u8FC7\
+    \u8BE5\u6761\u4FE1\u606F\n\nself.result = formatted_string"
